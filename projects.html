@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projects — Anik Biswas</title>
-<meta name="description" content="Selected deep learning and hardware projects by Anik Biswas.">
+<meta name="description" content="Selected research and hardware projects by Anik Biswas.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e6e56'/%3E%3Cpath d='M5 18l4-8 4 12 4-16 4 12 4-8' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,19 +37,72 @@
   <section class="page-head container">
     
     <h1>Projects</h1>
-    <p class="section-sub">A selection of deep learning and hardware work, from federated learning pipelines to gate-level logic.</p>
+    <p class="section-sub">A selection of research and hardware work, from neural speech decoding and safe robot navigation to gate-level logic.</p>
   </section>
 
   <section class="section container">
     <div class="section-head">
-      <h2>Deep learning projects</h2>
+      <h2>Research projects</h2>
     </div>
     <div class="grid-2">
 
       <div class="card">
+        <span class="pub-kind">Preprint &middot; SSRN 2026</span>
+        <h3>Brain-to-Text Decoder</h3>
+        <div class="card-meta">Neural Decoding · Speech BCI · Language Models</div>
+        <p>Decodes attempted speech from intracortical recordings with a cross-fitted Conformer-CTC model, phonetic-neighbour candidate expansion and confidence-gated Llama-3.1-8B rescoring. Reaches 5.16% word error rate on the Brain-to-Text &rsquo;25 hold-out and 8.54% on Brain-to-Text &rsquo;24.</p>
+        <div class="chip-row">
+          <span class="chip">PyTorch</span>
+          <span class="chip">Conformer-CTC</span>
+          <span class="chip">LLM Rescoring</span>
+        </div>
+        <a class="card-link" style="margin-right:20px;" href="https://github.com/anikbiswas730/brain-to-text-decoder" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        <a class="card-link" href="https://doi.org/10.2139/ssrn.7589721" target="_blank" rel="noopener">Read the preprint &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="pub-kind">Accepted &middot; IEEE ICCIT 2026</span>
+        <h3>Reward-Shaping Attribution for Crowd Navigation</h3>
+        <div class="card-meta">Deep Reinforcement Learning · Social Navigation</div>
+        <p>Trains all 32 combinations of five reward terms (192 PPO runs) and computes exact Shapley values for each term. Shows that the usual leave-one-out ablation can overstate a term&rsquo;s credit by up to twofold.</p>
+        <div class="chip-row">
+          <span class="chip">PPO</span>
+          <span class="chip">Shapley Values</span>
+          <span class="chip">Stable-Baselines3</span>
+        </div>
+        <a class="card-link" href="https://github.com/anikbiswas730/crowdnav-reward-shaping-ablation" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="pub-kind">Accepted &middot; IEEE ICCIT 2026</span>
+        <h3>CBF Safety Filtering for Residual &amp; End-to-End RL</h3>
+        <div class="card-meta">Safe Control · Reinforcement Learning · Crowd Navigation</div>
+        <p>Tests a control barrier function (CBF) safety filter on different robot navigation policies in simulated crowds. Its benefit depends on the policy it wraps: success rises by 43 percentage points for the residual policy but only 5 for the end-to-end one.</p>
+        <div class="chip-row">
+          <span class="chip">Control Barrier Functions</span>
+          <span class="chip">PPO</span>
+          <span class="chip">Safe RL</span>
+        </div>
+        <a class="card-link" href="https://github.com/DAhnaf/cbf-residual-rl-crowd-nav" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="pub-kind">Undergraduate thesis &middot; BUET</span>
+        <h3>DBSE-Net</h3>
+        <div class="card-meta">Speech Enhancement · Phase Modelling · Transformers</div>
+        <p>A dual-branch speech enhancement network that restores magnitude with a convolutional branch and phase with a transformer branch. Reaches a WB-PESQ of 3.72 on VoiceBank+DEMAND, with 33&ndash;46% lower phase distance than MP-SENet from 0 to 15 dB SNR.</p>
+        <div class="chip-row">
+          <span class="chip">Speech Enhancement</span>
+          <span class="chip">Transformers</span>
+          <span class="chip">Phase Estimation</span>
+        </div>
+        <a class="card-link" href="https://sites.google.com/view/anikbiswas730/research/undergraduate-thesis" target="_blank" rel="noopener">View project page &rarr;</a>
+      </div>
+
+      <div class="card">
         <h3>FedMIM-LoRA</h3>
         <div class="card-meta">Federated Learning · Vision Transformers · LoRA</div>
-        <p>Engineered a compute-efficient federated learning pipeline for Vision Transformers by combining Masked Image Modeling with a fixed-A LoRA strategy, removing aggregation mismatch and enabling robust non-IID training on resource-constrained GPUs.</p>
+        <p>Adapts a frozen Vision Transformer across clients with LoRA and masked image modeling, without using any labels. Linear-probe accuracy on CIFAR-100 stays stable under strong client label skew, where supervised federated LoRA loses 1.58 points.</p>
         <div class="chip-row">
           <span class="chip">PyTorch</span>
           <span class="chip">Federated Learning</span>
@@ -59,15 +112,16 @@
       </div>
 
       <div class="card">
-        <h3>Brain-to-Text Decoder</h3>
-        <div class="card-meta">Deep Learning · NLP · Signal Processing</div>
-        <p>Built a deep learning model to decode neural signals into natural language text, using neural network architectures to bridge human-computer interaction and natural language processing.</p>
+        <span class="pub-kind">Published &middot; ICCIT 2024</span>
+        <h3>WnD-UNET</h3>
+        <div class="card-meta">Speech Enhancement · Wavelets · Deep Learning</div>
+        <p>A 1D deep learning model for single-channel noisy speech enhancement that works on both the raw waveform and its discrete wavelet coefficients.</p>
         <div class="chip-row">
-          <span class="chip">Deep Learning</span>
-          <span class="chip">NLP</span>
-          <span class="chip">Signal Processing</span>
+          <span class="chip">Speech Enhancement</span>
+          <span class="chip">Wavelet Transform</span>
+          <span class="chip">U-Net</span>
         </div>
-        <a class="card-link" href="https://github.com/anikbiswas730/brain-to-text-decoder" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        <a class="card-link" href="https://doi.org/10.1109/ICCIT64611.2024.11022373" target="_blank" rel="noopener">Read the paper &rarr;</a>
       </div>
 
     </div>
